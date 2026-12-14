@@ -1,0 +1,203 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f1f5f9;
+}
+
+.dashboard {
+    display: grid;
+    grid-template-columns: 230px 1fr;
+    grid-template-rows: 80px 1fr;
+    min-height: 100vh;
+}
+
+.sidebar {
+    grid-row: 1 / 3;
+    background: #14213d;
+    color: white;
+    padding: 30px 20px;
+}
+
+.sidebar h2 {
+    margin-bottom: 40px;
+}
+
+.sidebar a {
+    display: block;
+    color: white;
+    text-decoration: none;
+    padding: 15px 10px;
+}
+
+.sidebar a:hover {
+    background: #263c60;
+}
+
+.header {
+    background: white;
+    padding: 20px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.main {
+    padding: 30px;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.card {
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+}
+
+.card h1 {
+    margin-top: 15px;
+    color: #fca311;
+}
+
+.content {
+    grid-column: 1 / -1;
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+}
+
+.content p {
+    padding: 12px 0;
+}
+
+/* Tablet Responsive */
+@media (max-width: 768px) {
+
+    .dashboard {
+        grid-template-columns: 180px 1fr;
+    }
+
+    .main {
+        grid-template-columns: 1fr 1fr;
+        padding: 15px;
+    }
+
+    .sidebar {
+        padding: 20px 10px;
+    }
+
+    .header {
+        padding: 15px;
+    }
+}
+
+/* Mobile Responsive */
+@media (max-width: 480px) {
+
+    .dashboard {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto auto 1fr;
+    }
+
+    .sidebar {
+        grid-row: auto;
+        padding: 15px;
+    }
+
+    .sidebar h2 {
+        margin-bottom: 10px;
+    }
+
+    .sidebar a {
+        display: inline-block;
+        padding: 10px;
+    }
+
+    .header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .main {
+        grid-template-columns: 1fr;
+        padding: 15px;
+    }
+
+    .content {
+        grid-column: auto;
+    }
+
+    .card {
+        padding: 20px;
+    }
+}
+
+/* CSS VARIABLES */
+:root {
+    --primary: #14213d;
+    --secondary: #fca311;
+    --background: #f1f5f9;
+    --white: #ffffff;
+    --radius: 12px;
+}
+
+/* Apply theme */
+body {
+    background: var(--background);
+}
+
+.sidebar {
+    background: var(--primary);
+}
+
+.card {
+    background: var(--white);
+    border-radius: var(--radius);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Hover Transition */
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+
+/* Button styling */
+button {
+    background: var(--secondary);
+    color: var(--primary);
+    border: none;
+    padding: 12px 20px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+button:hover {
+    background: var(--primary);
+    color: var(--white);
+}
+
+/* Animation */
+.header {
+    animation: slideDown 0.8s ease;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
